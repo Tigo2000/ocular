@@ -12,16 +12,13 @@ services:
     ports:
       - "3031:80"
     volumes:
-      - ocular_data:/data/genesis
+      - type: bind
+        source: ${OCULAR_DATA_DIR:?Set the existing data path}
+        target: /data/genesis
+        bind:
+          create_host_path: false
     environment:
       GENESIS_JWT_SECRET: "${GENESIS_JWT_SECRET:?Set in Portainer}"
       GENESIS_JWT_TOKEN_EXPIRATION: "60"
       GENESIS_CREATE_USERS: "${GENESIS_CREATE_USERS:?Set in Portainer}"
       GENESIS_JWT_COOKIE_ALLOW_HTTP: "true"
-
-volumes:
-  - type: bind
-    source: ${OCULAR_DATA_DIR:?Set the existing data path}
-    target: /data/genesis
-    bind:
-      create_host_path: false
