@@ -138,6 +138,8 @@
         "downloadChart": "Pobierz wykres",
         "toggleBetweenAveragesAndTotals": "Przełącz miesięczne średnie / sumy",
         "toggleChartType": "Przełącz typ wykresu",
+        "toggleExpenseDetails": "Przełącz grupy / pozycje wydatków",
+        "backToOverview": "Powrót do przeglądu",
         "togglePercentages": "Przełącz wartości procentowe / wartości absolutne"
       },
       "allTime": {

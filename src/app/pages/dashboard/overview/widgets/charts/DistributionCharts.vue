@@ -3,12 +3,40 @@
     <ChartPlaceholder v-if="isEmpty" />
 
     <ComponentTransition v-else>
-      <DistributionChartSankey v-if="chartType === 'sankey'" ref="chart" v-bind="chartProps" />
+      <DistributionChartSankey
+        v-if="chartType === 'sankey'"
+        ref="chart"
+        v-model:focusedGroupId="focusedGroupId"
+        v-bind="chartProps"
+        :showExpenseDetails="showExpenseDetails"
+      />
       <DistributionChartTree v-else-if="chartType === 'tree'" ref="chart" v-bind="chartProps" />
       <DistributionChartBar v-else ref="chart" v-bind="chartProps" />
     </ComponentTransition>
 
     <div :class="$style.controls">
+      <Button
+        v-if="chartType === 'sankey' && focusedGroupId"
+        testId="sankey-back"
+        size="xs"
+        :class="$style.backBtn"
+        :icon="RiArrowGoBackLine"
+        :text="t('page.dashboard.overview.backToOverview')"
+        @click="focusedGroupId = undefined"
+      />
+
+      <Switch
+        v-if="chartType === 'sankey'"
+        v-model="showExpenseDetails"
+        v-tooltip.top="t('page.dashboard.overview.toggleExpenseDetails')"
+        testId="show-expense-details"
+        :aria-label="t('page.dashboard.overview.toggleExpenseDetails')"
+        :aria-pressed="showExpenseDetails"
+        :class="$style.switch"
+        :iconOn="RiFileListLine"
+        :iconOff="RiFolderLine"
+      />
+
       <ComponentTransition fadeIn="bottom">
         <Switch
           v-if="!showPercentages"
@@ -87,10 +115,13 @@ import { useSettingsStore } from '@store/settings';
 import { useDataStore } from '@store/state';
 import { sumOfBudgetGroups } from '@store/state/utils/budgets.ts';
 import {
+  RiArrowGoBackLine,
   RiBarChartHorizontalLine,
   RiBubbleChartLine,
   RiCalendar2Line,
   RiDownload2Line,
+  RiFileListLine,
+  RiFolderLine,
   RiFunctions,
   RiGitMergeLine,
   RiImageLine,
@@ -99,7 +130,7 @@ import {
   RiPercentFill
 } from '@remixicon/vue';
 import { useLocalStorage } from '@vueuse/core';
-import { computed, useTemplateRef } from 'vue';
+import { computed, ref, useTemplateRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 
 const props = defineProps<{
@@ -115,6 +146,12 @@ const chart = useTemplateRef('chart');
 const chartType = useLocalStorage('dashboard/chart-type', 'sankey');
 const showAverages = useLocalStorage('dashboard/show-averages', false);
 const showPercentages = useLocalStorage('dashboard/show-percentages', false);
+const showExpenseDetails = useLocalStorage('dashboard/show-expense-details', true);
+const focusedGroupId = ref<string>();
+
+watch([chartType, showExpenseDetails, () => state.activeYear], () => {
+  focusedGroupId.value = undefined;
+});
 
 const totalIncome = computed(() =>
   settings.general.carryOver
@@ -160,6 +197,10 @@ const fileName = computed(() => {
 .downloadBtn {
   width: 26px;
   height: 26px;
+}
+
+.backBtn {
+  margin-right: auto;
 }
 
 .switch {

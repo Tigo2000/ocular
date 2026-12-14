@@ -138,6 +138,8 @@
         "downloadChart": "チャートをダウンロード",
         "toggleBetweenAveragesAndTotals": "月次平均／合計を切り替え",
         "toggleChartType": "チャートタイプを切り替え",
+        "toggleExpenseDetails": "支出グループ / 項目を切り替え",
+        "backToOverview": "概要に戻る",
         "togglePercentages": "割合／絶対値を切り替え"
       },
       "allTime": {

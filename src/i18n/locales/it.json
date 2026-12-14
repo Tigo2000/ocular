@@ -138,6 +138,8 @@
         "downloadChart": "Scarica grafico",
         "toggleBetweenAveragesAndTotals": "Attiva/disattiva medie mensili / totali",
         "toggleChartType": "Attiva/disattiva tipo di grafico",
+        "toggleExpenseDetails": "Alterna gruppi / voci di spesa",
+        "backToOverview": "Torna alla panoramica",
         "togglePercentages": "Attiva/disattiva percentuali / valori assoluti"
       },
       "allTime": {

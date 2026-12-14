@@ -138,6 +138,8 @@
         "downloadChart": "Grafiği indir",
         "toggleBetweenAveragesAndTotals": "Aylık ortalamalar / toplamlar arasında geçiş yap",
         "toggleChartType": "Grafik türünü değiştir",
+        "toggleExpenseDetails": "Gider grupları / kalemleri arasında geçiş yap",
+        "backToOverview": "Genel bakışa dön",
         "togglePercentages": "Yüzdeler / mutlak değerler arasında geçiş yap"
       },
       "allTime": {

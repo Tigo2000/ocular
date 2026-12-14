@@ -138,6 +138,8 @@
         "downloadChart": "Baixar gráfico",
         "toggleBetweenAveragesAndTotals": "Alternar médias mensais / totais",
         "toggleChartType": "Alternar tipo de gráfico",
+        "toggleExpenseDetails": "Alternar grupos / itens de despesas",
+        "backToOverview": "Voltar à visão geral",
         "togglePercentages": "Alternar porcentagens / valores absolutos"
       },
       "allTime": {

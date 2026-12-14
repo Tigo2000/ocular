@@ -138,6 +138,8 @@
         "downloadChart": "Stáhnout graf",
         "toggleBetweenAveragesAndTotals": "Přepnout měsíční průměry / součty",
         "toggleChartType": "Přepnout typ grafu",
+        "toggleExpenseDetails": "Přepnout skupiny / položky výdajů",
+        "backToOverview": "Zpět na přehled",
         "togglePercentages": "Přepnout procenta / absolutní hodnoty"
       },
       "allTime": {

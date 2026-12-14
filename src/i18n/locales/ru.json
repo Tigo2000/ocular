@@ -138,6 +138,8 @@
         "downloadChart": "Скачать диаграмму",
         "toggleBetweenAveragesAndTotals": "Переключить средние за месяц / итоги",
         "toggleChartType": "Переключить тип диаграммы",
+        "toggleExpenseDetails": "Переключить группы / статьи расходов",
+        "backToOverview": "Вернуться к обзору",
         "togglePercentages": "Переключить проценты / абсолютные значения"
       },
       "allTime": {

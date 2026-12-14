@@ -10,7 +10,11 @@ import { svgToPNG } from '@utils/svg-to-png/svgToPNG.ts';
 import { init } from 'echarts/core';
 import { computed, onMounted, onUnmounted, shallowRef, useTemplateRef, watch } from 'vue';
 import type { ClassNames } from '@utils/types.ts';
-import type { EChartsType } from 'echarts/core';
+import type { ECElementEvent, EChartsType } from 'echarts/core';
+
+const emit = defineEmits<{
+  click: [event: ECElementEvent];
+}>();
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const props = defineProps<{
@@ -58,6 +62,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   window.removeEventListener('resize', resize);
+  chart.value?.dispose();
 });
 
 const svg = () => new Blob([assertSvg()], { type: 'image/svg+xml;charset=utf-8' });
@@ -67,6 +72,7 @@ watch(rootSize, (value) => {
   if (value.height && value.width) {
     chart.value?.dispose();
     chart.value = init(root.value);
+    chart.value.on('click', (event) => emit('click', event));
   }
 });
 

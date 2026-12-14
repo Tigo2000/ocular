@@ -1,5 +1,5 @@
 <template>
-  <EChart ref="chart" :classes="classes" :options="options" />
+  <EChart ref="chart" :classes="classes" :options="options" @click="selectNode" />
 </template>
 
 <script lang="ts" setup>
@@ -12,6 +12,7 @@ import { computed, useTemplateRef } from 'vue';
 import type { SankeyChartConfig } from './SankeyChart.types';
 import type { ClassNames } from '@utils/types.ts';
 import type { SankeySeriesOption } from 'echarts/charts';
+import type { ECElementEvent } from 'echarts/core';
 
 echarts.use([SankeyChart, SVGRenderer]);
 
@@ -20,12 +21,24 @@ type EChartsOption = echarts.ComposeOption<SankeySeriesOption>;
 const props = defineProps<{
   class?: ClassNames;
   percentages?: boolean;
+  interactive?: boolean;
   data: SankeyChartConfig;
+}>();
+
+const emit = defineEmits<{
+  select: [id: string];
 }>();
 
 const chart = useTemplateRef('chart');
 
 const classes = computed(() => props.class);
+
+const selectNode = (event: ECElementEvent) => {
+  if (event.dataType === 'node') {
+    const node = event.data as { id: string };
+    emit('select', node.id);
+  }
+};
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const options = computed((): EChartsOption => {
@@ -34,9 +47,11 @@ const options = computed((): EChartsOption => {
   return {
     backgroundColor: 'var(--app-background)',
     animation: false,
-    silent: true,
     series: {
       type: 'sankey',
+      silent: !props.interactive,
+      draggable: false,
+      emphasis: { disabled: true },
       label: {
         formatter: '{b}',
         textBorderWidth: 0,

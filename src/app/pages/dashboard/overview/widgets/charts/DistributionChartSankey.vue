@@ -1,5 +1,12 @@
 <template>
-  <SankeyChart ref="chart" :percentages="percentages" :data="data" />
+  <SankeyChart
+    ref="chart"
+    data-testid="distribution-sankey"
+    :percentages="percentages"
+    :data="data"
+    :interactive="!focusedGroup"
+    @select="selectGroup"
+  />
 </template>
 
 <script lang="ts" setup>
@@ -10,7 +17,7 @@ import { useDataStore } from '@store/state';
 import { sumOfBudgets } from '@store/state/utils/budgets.ts';
 import { sum } from '@utils/array/array.ts';
 import { uuid } from '@utils/uuid/uuid.ts';
-import { computed, useTemplateRef } from 'vue';
+import { computed, useTemplateRef, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type {
   SankeyChartConfig,
@@ -19,13 +26,19 @@ import type {
   SankeyChartType
 } from '@components/charts/sankey-chart/SankeyChart.types';
 
-const props = defineProps<{
-  highlight?: 'income' | 'expenses';
-  averages?: boolean;
-  percentages?: boolean;
-  totalIncome: number;
-  totalExpenses: number;
-}>();
+const props = withDefaults(
+  defineProps<{
+    highlight?: 'income' | 'expenses';
+    averages?: boolean;
+    percentages?: boolean;
+    showExpenseDetails?: boolean;
+    totalIncome: number;
+    totalExpenses: number;
+  }>(),
+  { showExpenseDetails: true }
+);
+
+const focusedGroupId = defineModel<string>('focusedGroupId');
 
 const { state: settings } = useSettingsStore();
 const { state } = useDataStore();
@@ -33,6 +46,21 @@ const { n } = useNumberFormatter();
 const { t } = useI18n();
 
 const chart = useTemplateRef('chart');
+const focusedGroup = computed(() =>
+  state.expenses.find((group) => group.id === focusedGroupId.value && sumOfBudgets(group.budgets))
+);
+
+watch(focusedGroup, (group) => {
+  if (!group) {
+    focusedGroupId.value = undefined;
+  }
+});
+
+const selectGroup = (id: string) => {
+  if (state.expenses.some((group) => group.id === id)) {
+    focusedGroupId.value = id;
+  }
+};
 
 const color = (hue: number) => `hsl(${hue}, var(--chart-generic-saturation), var(--chart-generic-lightness))`;
 
@@ -185,7 +213,8 @@ const data = computed((): SankeyChartConfig => {
       id: group.id,
       formatter: (value, type) => `${group.name} (${format(value, type)})`,
       color: color(60 * (1 - total / props.totalExpenses)),
-      muted: props.highlight === 'income'
+      muted: props.highlight === 'income',
+      align: !props.showExpenseDetails && !focusedGroup.value ? 'left' : undefined
     });
 
     links.push({
@@ -195,6 +224,10 @@ const data = computed((): SankeyChartConfig => {
       value: total,
       muted: props.highlight === 'income'
     });
+
+    if (!props.showExpenseDetails && group.id !== focusedGroup.value?.id) {
+      continue;
+    }
 
     for (let i = 0; i < group.budgets.length; i++) {
       const budget = group.budgets[i];
@@ -259,6 +292,17 @@ const data = computed((): SankeyChartConfig => {
 
   if (props.averages) {
     links.forEach((v) => (v.value /= 12));
+  }
+
+  if (focusedGroup.value) {
+    const groupId = focusedGroup.value.id;
+    const focusedLinks = links.filter((link) => link.source === groupId);
+    const ids = new Set([groupId, ...focusedLinks.map((link) => link.target)]);
+
+    return {
+      labels: labels.filter((label) => ids.has(label.id)).map((label) => ({ ...label, muted: false })),
+      links: focusedLinks.map((link) => ({ ...link, muted: false }))
+    };
   }
 
   return { labels, links };

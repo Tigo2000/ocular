@@ -138,6 +138,8 @@
         "downloadChart": "Télécharger le graphique",
         "toggleBetweenAveragesAndTotals": "Basculer moyennes mensuelles / totaux",
         "toggleChartType": "Basculer le type de graphique",
+        "toggleExpenseDetails": "Basculer entre groupes et postes de dépenses",
+        "backToOverview": "Retour à la vue d’ensemble",
         "togglePercentages": "Basculer pourcentages / valeurs absolues"
       },
       "allTime": {

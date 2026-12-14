@@ -87,3 +87,90 @@ test('Show reduced dashboard for mobile devices', async ({ page }) => {
   await expect(page.getByTestId('navigation-info')).toBeHidden();
   await expect(page.getByTestId('navigation-cloud')).toBeVisible();
 });
+
+test('Explore expense groups in the compact Sankey view', async ({ page }) => {
+  await page.goto('/#demo');
+
+  const chart = page.getByTestId('distribution-sankey');
+  const details = page.getByTestId('show-expense-details');
+  const home = chart.getByText(/^Home \(/);
+  const insurance = chart.getByText(/^Insurance \(/);
+  const rent = chart.getByText(/^Rent\/mortgage \(/);
+
+  await expect(rent).toBeVisible();
+  await expect(home).toHaveText('Home (€30,800)');
+  await details.click();
+  await expect(details).toHaveAttribute('aria-pressed', 'false');
+  await expect(rent).toBeHidden();
+  await expect(home).toHaveText('Home (€30,800)');
+  await expect(insurance).toBeVisible();
+
+  await home.click();
+  await expect(rent).toHaveText('Rent/mortgage (€28,800)');
+  await expect(chart.getByText('Property taxes (€2,000)', { exact: true })).toBeVisible();
+  await expect(insurance).toBeHidden();
+  await expect(chart.locator('text')).toHaveCount(3);
+
+  await page.getByTestId('sankey-back').click();
+  await expect(rent).toBeHidden();
+  await expect(insurance).toBeVisible();
+
+  // Resizing recreates the chart, including its click handlers.
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await insurance.click();
+  await expect(chart.getByText('Health (€4,500)', { exact: true })).toBeVisible();
+  await expect(home).toBeHidden();
+
+  await page.getByTestId('navigation-change-year').click();
+  await page.getByTestId(`navigation-change-year-${new Date().getFullYear() - 1}`).click();
+  await expect(page.getByTestId('sankey-back')).toBeHidden();
+  await expect(home).toHaveText('Home (€20,200)');
+  await expect(rent).toBeHidden();
+  await home.click();
+  await expect(rent).toHaveText('Rent/mortgage (€19,200)');
+
+  await page.getByTestId('switch-chart-type-tree').click();
+  await expect(details).toBeHidden();
+  await expect(page.getByTestId('sankey-back')).toBeHidden();
+  await page.getByTestId('switch-chart-type-sankey').click();
+  await expect(home).toBeVisible();
+  await expect(rent).toBeHidden();
+
+  await page.reload();
+  await expect(details).toHaveAttribute('aria-pressed', 'false');
+  await expect(home).toBeVisible();
+  await expect(rent).toBeHidden();
+
+  await details.click();
+  await expect(rent).toBeVisible();
+  await expect(insurance).toBeVisible();
+});
+
+test('Keep Sankey values and percentages correct when focusing an expense group', async ({ page }) => {
+  await page.goto('/#demo');
+
+  const chart = page.getByTestId('distribution-sankey');
+  const home = chart.getByText(/^Home \(/);
+  const rent = chart.getByText(/^Rent\/mortgage \(/);
+
+  await page.getByTestId('show-expense-details').click();
+  await home.click();
+  await page.getByTestId('show-percentages').click();
+  await expect(home).toHaveText('Home (100%)');
+  await expect(rent).toHaveText('Rent/mortgage (93.51%)');
+  await expect(chart.getByText('Property taxes (6.49%)', { exact: true })).toBeVisible();
+
+  await page.getByTestId('show-percentages').click();
+  await page.getByTestId('show-averages').click();
+  await expect(home).toHaveText('Home (€2,566.67)');
+  await expect(rent).toHaveText('Rent/mortgage (€2,400)');
+
+  await page.getByTestId('sankey-back').click();
+  await expect(home).toHaveText('Home (€2,566.67)');
+  await expect(rent).toBeHidden();
+  await home.click();
+  await page.getByTestId('show-expense-details').click();
+  await expect(page.getByTestId('sankey-back')).toBeHidden();
+  await expect(chart.getByText(/^Insurance \(/)).toBeVisible();
+  await expect(rent).toHaveText('Rent/mortgage (€2,400)');
+});

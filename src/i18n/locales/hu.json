@@ -138,6 +138,8 @@
         "downloadChart": "Diagram letöltése",
         "toggleBetweenAveragesAndTotals": "Havi átlagok / összesítések váltása",
         "toggleChartType": "Diagramtípus váltása",
+        "toggleExpenseDetails": "Kiadási csoportok / tételek váltása",
+        "backToOverview": "Vissza az áttekintéshez",
         "togglePercentages": "Százalékok / abszolút értékek váltása"
       },
       "allTime": {

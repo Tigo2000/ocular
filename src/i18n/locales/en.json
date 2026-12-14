@@ -138,6 +138,8 @@
         "downloadChart": "Download chart",
         "toggleBetweenAveragesAndTotals": "Toggle monthly averages / totals",
         "toggleChartType": "Toggle chart type",
+        "toggleExpenseDetails": "Toggle expense groups / items",
+        "backToOverview": "Back to overview",
         "togglePercentages": "Toggle percentages / absolute values"
       },
       "allTime": {

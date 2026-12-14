@@ -138,6 +138,8 @@
         "downloadChart": "تنزيل الرسم البياني",
         "toggleBetweenAveragesAndTotals": "التبديل بين المتوسطات الشهرية / الإجماليات",
         "toggleChartType": "تبديل نوع الرسم البياني",
+        "toggleExpenseDetails": "التبديل بين مجموعات المصروفات / البنود",
+        "backToOverview": "العودة إلى النظرة العامة",
         "togglePercentages": "التبديل بين النسب المئوية / القيم المطلقة"
       },
       "allTime": {

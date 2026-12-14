@@ -138,6 +138,8 @@
         "downloadChart": "Diagramm herunterladen",
         "toggleBetweenAveragesAndTotals": "Monatliche Durchschnitte / Summen umschalten",
         "toggleChartType": "Diagrammtyp umschalten",
+        "toggleExpenseDetails": "Ausgabengruppen / Einzelposten umschalten",
+        "backToOverview": "Zurück zur Übersicht",
         "togglePercentages": "Prozente / absolute Werte umschalten"
       },
       "allTime": {

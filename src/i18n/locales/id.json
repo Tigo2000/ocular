@@ -138,6 +138,8 @@
         "downloadChart": "Unduh grafik",
         "toggleBetweenAveragesAndTotals": "Alihkan rata-rata bulanan / total",
         "toggleChartType": "Alihkan jenis grafik",
+        "toggleExpenseDetails": "Beralih grup / item pengeluaran",
+        "backToOverview": "Kembali ke ringkasan",
         "togglePercentages": "Alihkan persentase / nilai absolut"
       },
       "allTime": {
